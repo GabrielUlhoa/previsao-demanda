@@ -1,0 +1,22 @@
+{
+  "config": "a3f722ba4287",
+  "modelo_app": "lightgbm",
+  "referencia": "media_movel",
+  "comparacao": {
+    "ets": {
+      "diferenca": -0.03846637808263754,
+      "ic95_inferior": -0.07145136317526901,
+      "ic95_superior": -0.010568749682725202
+    },
+    "lightgbm": {
+      "diferenca": -0.043068727287686646,
+      "ic95_inferior": -0.07032629310858658,
+      "ic95_superior": -0.02259841023077807
+    },
+    "lightgbm_mediana": {
+      "diferenca": -0.06675099122616615,
+      "ic95_inferior": -0.09785015737795029,
+      "ic95_superior": -0.043037640333770284
+    }
+  }
+}

@@ -51,11 +51,14 @@ with st.sidebar:
     estoque_atual = st.number_input("Estoque atual (un.)", min_value=0, value=0, step=10)
     em_pedido = st.number_input("Já pedido ao fornecedor (un.)", min_value=0, value=0, step=10)
     prazo = st.slider("Prazo de entrega (semanas)", 1, config.HORIZONTE - 1, 2)
+    # Mantém a escolha ao mudar o prazo; só reduz se passar do limite.
+    maximo = config.HORIZONTE - prazo
+    st.session_state["revisao"] = min(st.session_state.get("revisao", 1), maximo)
     revisao = st.slider(
         "Intervalo entre compras (semanas)",
         0,
-        config.HORIZONTE - prazo,
-        1,
+        maximo,
+        key="revisao",
         help="Prazo e intervalo somam no máximo 4 semanas, o alcance da previsão.",
     )
     nivel = st.slider(
@@ -101,6 +104,13 @@ st.caption(
     f"Compra = estoque-alvo ({num(sugestao.estoque_alvo)}) − estoque atual e já pedido "
     f"({num(sugestao.posicao)}), arredondada para cima em lotes de {num(lote)}."
 )
+fim_do_periodo = previsao["semana"].iloc[prazo + revisao - 1]
+if fim_do_periodo.month == 12 and fim_do_periodo.day >= 12:
+    st.warning(
+        "O período termina perto do Natal, quando a venda cai rápido. Nenhum teste cobriu essa "
+        "época e o estoque de segurança não diminui com a queda: a sugestão pode estar alta, sobretudo "
+        "para itens natalinos."
+    )
 
 mostrar_avaliacao = st.toggle("Mostrar o que o modelo teria previsto no passado")
 fig = go.Figure()

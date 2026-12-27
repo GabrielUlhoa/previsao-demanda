@@ -39,6 +39,16 @@ def test_todos_os_extremos_de_prazo_funcionam(app):
 
 
 def test_troca_de_produto_e_avaliacao(app):
+    assert "Natal" in app.warning[0].value
     app.selectbox[0].select_index(len(app.selectbox[0].options) - 1).run()
     app.toggle[0].set_value(True).run()
     assert not app.exception
+
+
+def test_mudar_o_prazo_preserva_o_intervalo_entre_compras(app):
+    app.slider[0].set_value(1).run()
+    app.slider[1].set_value(2).run()
+    app.slider[0].set_value(2).run()
+    assert app.slider[1].value == 2
+    app.slider[0].set_value(3).run()
+    assert app.slider[1].value == 1

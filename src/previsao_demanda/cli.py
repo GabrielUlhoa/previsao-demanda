@@ -208,9 +208,9 @@ def prever_futuro() -> None:
         destino / "produtos.csv", index=False
     )
     painel[produtos].to_csv(destino / "historico.csv")
-    futuro.round(3).to_csv(destino / "previsao.csv", index=False)
+    futuro.to_csv(destino / "previsao.csv", index=False, float_format="%.3f")
     colunas = ["semana", "codigo", "h", "real", "previsto", "inferior", "superior"]
-    avaliadas[colunas].round(3).to_csv(destino / "avaliacao.csv", index=False)
+    avaliadas[colunas].to_csv(destino / "avaliacao.csv", index=False, float_format="%.3f")
     erros_acumulados(avaliadas)[["h", "erro_acumulado"]].round(5).to_csv(
         destino / "erros_acumulados.csv", index=False
     )

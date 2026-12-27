@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "previsao-demanda"
+version = "0.1.0"
+description = "Previsão semanal de demanda por produto para apoiar a reposição de estoque"
+requires-python = ">=3.12"
+
+[project.scripts]
+previsao-demanda = "previsao_demanda.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PD"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["E501", "B007", "B905"]

@@ -9,6 +9,7 @@ from datetime import date
 import pandas as pd
 
 from . import config, dados, figuras, limpeza, validacao
+from .estoque import atendimento_historico
 from .features import escala, selecionar_produtos, semana_fechada
 from .intervalos import aplicar, cobertura, erros_acumulados
 from .metricas import diferenca_wape, tabela
@@ -148,10 +149,19 @@ def teste_final() -> None:
             "O período de teste já foi usado com outra configuração. "
             "Para uma nova avaliação honesta é preciso um novo período de dados."
         )
+    caminho = PROCESSADOS / "validacao.parquet"
+    if not caminho.exists():
+        raise SystemExit("Previsões da validação não encontradas. Rode antes: validar")
     painel = _painel()
     escolha = _ler_json(ESCOLHA)
+    # Trava antes de avaliar: se algo falhar no meio, o teste já conta como usado.
+    if not REGISTRO.exists():
+        _salvar_json(
+            REGISTRO,
+            {"config": config.hash_config(), "primeira_execucao": date.today().isoformat()},
+        )
     teste = validacao.avaliar(painel, validacao.origens(len(painel), "teste"))
-    anteriores = pd.read_parquet(PROCESSADOS / "validacao.parquet")
+    anteriores = pd.read_parquet(caminho)
     todas = pd.concat([anteriores.drop(columns=["inferior", "superior"]), teste])
     todas = aplicar(todas.reset_index(drop=True))
     teste = todas[todas["origem"].isin(teste["origem"].unique())]
@@ -161,11 +171,6 @@ def teste_final() -> None:
         m: diferenca_wape(teste, m, escolha["referencia"]) for m in MODELOS if m not in REFERENCIAS
     }
     _salvar_json(config.RELATORIOS / "teste_comparacao.json", comparacoes)
-    if not REGISTRO.exists():
-        _salvar_json(
-            REGISTRO,
-            {"config": config.hash_config(), "primeira_execucao": date.today().isoformat()},
-        )
     _registrar_mlflow("teste", teste)
 
 
@@ -213,6 +218,10 @@ def prever_futuro() -> None:
     avaliadas[colunas].to_csv(destino / "avaliacao.csv", index=False, float_format="%.3f")
     erros_acumulados(avaliadas)[["h", "erro_acumulado"]].round(5).to_csv(
         destino / "erros_acumulados.csv", index=False
+    )
+    atendimento = pd.concat(atendimento_historico(avaliadas, n) for n in (0.8, 0.9, 0.95))
+    atendimento.to_csv(
+        config.RELATORIOS / "estoque_atendimento.csv", index=False, float_format="%.4f"
     )
     print(f"Previsão de {len(produtos)} produtos com {NOMES[modelo]} salva em {destino}")
 

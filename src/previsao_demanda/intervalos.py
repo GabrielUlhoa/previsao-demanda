@@ -30,6 +30,7 @@ def aplicar(previsoes: pd.DataFrame, cobertura: float = config.COBERTURA) -> pd.
         nome = alvo["modelo"].iloc[0]
         conhecidas = (d["modelo"] == nome) & (d["h"] == h) & (d["origem"] + config.HORIZONTE <= o)
         passado = erro[conhecidas].dropna().to_numpy()
+        # Com uma única janela enviesada, a previsão pontual pode ficar fora do próprio intervalo.
         if len(passado) < 30:
             continue
         inferior = alvo["previsto"] + _quantil(passado, alfa) * alvo["escala"]

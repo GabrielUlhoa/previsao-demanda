@@ -6,6 +6,10 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
+import pandas as pd
+
+from . import config
+from .intervalos import erros_acumulados as calcular_erros
 
 
 @dataclass(frozen=True)
@@ -50,3 +54,27 @@ def sugerir(
     # round evita que um resíduo de ponto flutuante vire um lote a mais
     comprar = math.ceil(round(falta / lote, 9)) * lote
     return Sugestao(demanda, seguranca, alvo, posicao, comprar)
+
+
+def atendimento_historico(avaliadas: pd.DataFrame, nivel_servico: float) -> pd.DataFrame:
+    """Com que frequência o estoque-alvo teria coberto as vendas, por origem e semanas cobertas.
+
+    Em cada origem, o quantil usa só janelas já concluídas, como na vida real.
+    """
+    erros = calcular_erros(avaliadas)
+    linhas = []
+    for (origem, h), atual in erros.groupby(["origem", "h"]):
+        concluida = erros["origem"] + config.HORIZONTE <= origem
+        passado = erros.loc[concluida & (erros["h"] == h), "erro_acumulado"]
+        if passado.empty:
+            continue
+        folga = max(0.0, float(np.quantile(passado, nivel_servico)))
+        linhas.append(
+            {
+                "nivel_servico": nivel_servico,
+                "semanas_cobertas": h,
+                "origem": origem,
+                "atendimento": (atual["erro_acumulado"] <= folga).mean(),
+            }
+        )
+    return pd.DataFrame(linhas)

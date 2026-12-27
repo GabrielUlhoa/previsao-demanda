@@ -1,4 +1,4 @@
-"""Parâmetros do projeto. Tudo que afeta os números do teste final entra no hash."""
+"""Parâmetros do projeto. Os que afetam a avaliação entram no hash que trava o teste final."""
 
 from __future__ import annotations
 
@@ -54,7 +54,11 @@ VIES_MAXIMO = 0.10
 
 
 def hash_config() -> str:
-    """Identifica a configuração congelada antes do teste final."""
+    """Identifica os parâmetros congelados antes do teste final.
+
+    Mudanças no código (features, limpeza, modelos) não alteram o hash: para elas, a garantia é o
+    histórico do Git, em que a validação foi registrada antes do teste.
+    """
     chaves = [
         "SHA256_DADOS",
         "HORIZONTE",

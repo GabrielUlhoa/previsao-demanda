@@ -108,8 +108,8 @@ fim_do_periodo = previsao["semana"].iloc[prazo + revisao - 1]
 if fim_do_periodo.month == 12 and fim_do_periodo.day >= 12:
     st.warning(
         "O período termina perto do Natal, quando a venda cai rápido. Nenhum teste cobriu essa "
-        "época e o estoque de segurança não diminui com a queda: a sugestão pode estar alta, sobretudo "
-        "para itens natalinos."
+        "época e o estoque de segurança não diminui com a queda: a sugestão pode estar alta, "
+        "sobretudo para itens natalinos."
     )
 
 mostrar_avaliacao = st.toggle("Mostrar o que o modelo teria previsto no passado")

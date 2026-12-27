@@ -1,0 +1,10 @@
+regra,linhas,unidades
+0. Linhas brutas,1067371,10608492
+1. Período repetido nas duas abas (mantida a segunda),22523,166648
+2. Linhas idênticas dentro da mesma fatura,11812,32065
+3. Código que não é produto,5980,10335
+4. Faturas de cancelamento/devolução (prefixo C),17914,-467739
+5. Quantidade <= 0 fora de cancelamento (baixas e ajustes),3362,-564030
+"6. Preço <= 0 (brindes, amostras e correções)",2566,243439
+7. Vendas abatidas por cancelamento na mesma semana,3077,232242
+8. Vendas válidas,1001440,10955532

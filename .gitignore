@@ -1,0 +1,40 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Dados e artefatos (amostras pequenas ficam em sample_data/)
+/data/
+*.duckdb
+*.duckdb.wal
+*.sqlite3
+mlruns/
+mlartifacts/
+target/
+dbt_packages/
+
+# Sistema, editor e ferramentas
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+*.log

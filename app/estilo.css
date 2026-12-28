@@ -1,0 +1,32 @@
+/* Estética Ouro e lápis: marfim e pergaminho, moldura dourada, sem sombras, cantos de arco.
+   Cores de base em .streamlit/config.toml. Sem internet, a fonte cai para Georgia. */
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+[data-testid="stHeader"] { background: #E6D9BC; }
+[data-testid="stSidebar"] { border-right: 1px solid #A37426; }
+[data-testid="stSidebar"] h3 { color: #8E1E17; }
+
+/* Os ícones do Streamlit são uma fonte: trocá-la mostraria o nome do ícone. */
+.stApp, .stApp :is(p, label, span, div, li, td, th, button, input):not([data-testid="stIconMaterial"]) {
+  font-family: "EB Garamond", Georgia, serif;
+}
+.stApp :is(h1, h2, h3) { font-weight: 600; letter-spacing: 0.02em; }
+.stApp h1 { font-size: 52px; line-height: 1.05; }
+
+/* Cartões: o texto quebra em vez de ser cortado, e a linha quebra em telas estreitas. */
+[data-testid="stMetric"] {
+  background: #F3EAD6; border: 1px solid #A37426; border-radius: 48px 48px 0 0;
+  padding: 22px 12px 14px; min-height: 114px; text-align: center;
+  box-shadow: inset 0 0 0 4px #F3EAD6, inset 0 0 0 5px #C09553;
+}
+[data-testid="stMetric"] * { white-space: normal !important; overflow: visible !important; justify-content: center; }
+[data-testid="stMetricLabel"] { display: block; }
+[data-testid="stMetricLabel"] p { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; color: #5A4A3A; }
+[data-testid="stMetricValue"] { color: #8E1E17; font-size: 26px; font-weight: 600; }
+[data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) { flex-wrap: wrap; }
+[data-testid="stColumn"]:has(> [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] > [data-testid="stMetric"]) { min-width: 134px; }
+
+[data-testid="stAlert"] > div { background: #F3EAD6; color: #2B2118; }
+[data-testid="stDataFrame"], [data-testid="stExpander"], [data-testid="stAlert"] {
+  border: 1px solid #A37426; border-radius: 12px; background: #F3EAD6;
+}

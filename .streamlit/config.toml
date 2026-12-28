@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#8E1E17"
+backgroundColor = "#E6D9BC"
+secondaryBackgroundColor = "#F3EAD6"
+textColor = "#2B2118"
+borderColor = "#A37426"
+
+[theme.sidebar]
+backgroundColor = "#F3EAD6"
+secondaryBackgroundColor = "#FBF6EA"
+
+[browser]
+gatherUsageStats = false

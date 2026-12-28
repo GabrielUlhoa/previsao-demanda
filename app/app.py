@@ -1,5 +1,7 @@
 """App de reposição. Rodar com: streamlit run app/app.py"""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -10,9 +12,13 @@ from previsao_demanda.estoque import sugerir
 from previsao_demanda.metricas import resumir
 from previsao_demanda.modelos import NOMES
 
-AZUL, LARANJA, CINZA = "#2a78d6", "#eb6834", "#8a8f98"
+AZUL, LARANJA, CINZA = "#2F4C8A", "#8E1E17", "#9E794E"  # lápis-lazúli, carmim, siena
+PERGAMINHO, TINTA = "#F3EAD6", "#2B2118"
 
 st.set_page_config(page_title="Previsão de demanda", layout="wide")
+
+ESTILO = Path(__file__).with_name("estilo.css").read_text(encoding="utf-8")
+st.markdown(f"<style>{ESTILO}</style>", unsafe_allow_html=True)
 
 
 @st.cache_data
@@ -130,7 +136,7 @@ fig.add_scatter(
     x=pd.concat([previsao["semana"], previsao["semana"][::-1]]),
     y=np.concatenate([previsao["superior"], previsao["inferior"][::-1]]),
     mode="lines", fill="toself",
-    fillcolor="rgba(235,104,52,0.18)", line={"width": 0}, hoverinfo="skip",
+    fillcolor="rgba(192,149,83,0.28)", line={"width": 0}, hoverinfo="skip",
     name=f"Intervalo de {config.COBERTURA:.0%}",
 )  # fmt: skip
 fig.add_scatter(
@@ -139,7 +145,10 @@ fig.add_scatter(
 )  # fmt: skip
 fig.update_layout(
     height=420,
-    margin={"l": 0, "r": 0, "t": 30, "b": 0},
+    margin={"l": 12, "r": 12, "t": 40, "b": 12},
+    paper_bgcolor=PERGAMINHO,
+    plot_bgcolor=PERGAMINHO,
+    font={"family": "EB Garamond, Georgia, serif", "color": TINTA},
     hovermode="x unified",
     separators=",.",
     legend={"orientation": "h", "y": 1.1, "x": 0},

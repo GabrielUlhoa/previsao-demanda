@@ -1,12 +1,38 @@
 # Previsão de demanda para reposição de estoque
 
+[![CI](https://github.com/GabrielUlhoa/previsao-demanda/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielUlhoa/previsao-demanda/actions/workflows/ci.yml)
+![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-2F4C8A)
+![LightGBM](https://img.shields.io/badge/modelo-LightGBM-8E1E17)
+![Streamlit](https://img.shields.io/badge/app-Streamlit-C09553)
+
 Prevê as próximas 4 semanas de vendas dos 50 produtos mais vendidos de um varejista online e sugere quanto comprar. O projeto também testa, sem maquiagem, se um modelo de machine learning compensa em relação a uma média móvel.
 
-![App com histórico, previsão e sugestão de compra](reports/figuras/app.png)
+![Tela completa do app: sugestão de compra, histórico, previsão e erro do produto](reports/figuras/app.png)
+
+| | |
+|---|---|
+| **Pergunta** | Quanto comprar de cada produto para atravessar as próximas semanas? |
+| **Dados** | Online Retail II (UCI): cerca de 1 milhão de linhas de venda, de 2009 a 2011 |
+| **Resultado** | WAPE de 51,2% no teste, contra 54,1% da média móvel. Ganho pequeno e ainda não conclusivo |
+| **Ferramentas** | Python, pandas, statsmodels, LightGBM, MLflow, Streamlit, pytest |
+
+**Conteúdo:** [Problema](#o-problema) · [App](#o-app-em-uso) · [Resultado](#resultado) · [Como rodar](#como-rodar) · [Dados](#dados-e-regras-de-limpeza) · [Avaliação](#como-a-avaliação-evita-se-enganar) · [Decisões](#decisões-técnicas) · [Estoque](#sugestão-de-estoque) · [Limitações](#limitações)
 
 ## O problema
 
 Comprar de menos gera falta; comprar demais prende dinheiro em estoque. Para decidir a compra é preciso saber quanto deve vender até a próxima entrega **e** o tamanho provável do erro dessa previsão. O segundo número define o estoque de segurança.
+
+## O app em uso
+
+**1. Ajuste as premissas e veja a compra mudar.** Neste exemplo há 1.200 unidades em estoque e 300 já pedidas, com nível de serviço de 95% e lotes de 100. O estoque-alvo é 6.353; descontadas as 1.500 unidades, faltam 4.853, que viram 4.900 no lote.
+
+![App com estoque atual, pedido em aberto, nível de serviço e lote preenchidos](reports/figuras/app_premissas.png)
+
+**2. Compare com o que o modelo teria previsto no passado.** A linha pontilhada mostra previsões feitas sem conhecer aquelas semanas. Ela acompanha o nível das vendas, mas não antecipa os picos.
+
+![Vendas reais e previsões feitas na época para o mesmo produto](reports/figuras/app_avaliacao.png)
+
+**3. Veja quanto confiar em cada produto.** O fim da página traz as próximas 4 semanas com mínimo e máximo, e o erro medido para o produto escolhido.
 
 ## Resultado
 
@@ -41,6 +67,8 @@ Tabelas completas em [`reports/`](reports), inclusive por produto, janela e hori
 Requer Python 3.12 ou mais recente. No Linux ou macOS:
 
 ```bash
+git clone https://github.com/GabrielUlhoa/previsao-demanda.git
+cd previsao-demanda
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
@@ -53,9 +81,9 @@ pip install --no-deps -e .
 streamlit run app/app.py
 ```
 
-O LightGBM usa a biblioteca OpenMP do sistema. Se a importação falhar, instale `libgomp1` (Debian/Ubuntu) ou `libomp` (macOS, via Homebrew).
-
 Abre em http://localhost:8501. Para outra porta, acrescente `--server.port 8513`.
+
+O LightGBM usa a biblioteca OpenMP do sistema. Se a importação falhar, instale `libgomp1` (Debian/Ubuntu) ou `libomp` (macOS, via Homebrew).
 
 **Refazer tudo a partir dos dados originais** (baixa 45 MB; alguns minutos):
 
@@ -155,7 +183,8 @@ A média esconde variação: com alvo de 90%, as janelas foram de 52% (com pouco
 
 ```text
 src/previsao_demanda/   limpeza, features, modelos, validação, intervalos, estoque e CLI
-app/app.py              app Streamlit
+app/                    app Streamlit e folha de estilo
+.streamlit/             cores do app
 notebooks/              análise exploratória
 tests/                  limpeza, vazamento, métricas, estoque, trava do teste e app
 reports/                métricas e figuras geradas pela execução
